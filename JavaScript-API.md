@@ -32,7 +32,7 @@ The core module provides access to the core classes of HAL. The class `hal.core.
 - `hal.config.Role`
 - `hal.config.Roles`
 - `hal.config.User`
-- `hal.config.semver.Version`
+- `hal.config.Version`
 
 ## DMR
 
@@ -44,7 +44,7 @@ The core module provides access to the core classes of HAL. The class `hal.core.
 - `hal.dmr.Operation`
 - `hal.dmr.OperationBuilder`
 - `hal.dmr.Property`
-- `dmr.ResourceAddress`
+- `hal.dmr.ResourceAddress`
 
 ## Meta
 

@@ -1,1 +1,3 @@
-Welcome to the hal.next wiki!
+# HAL.next
+
+Welcome to the wiki!
