@@ -25,6 +25,8 @@ The module `hal.core` provides access to the core classes of HAL. The class `hal
 
 ## Config
 
+The module `hal.config` contains classes which hold information about the console and its environment. 
+
 - [[hal.config.AccessControlProvider|AccessControlProvider]]
 - [[hal.config.Environment|Environment]]
 - [[hal.config.InstanceInfo|InstanceInfo]]
@@ -35,6 +37,8 @@ The module `hal.core` provides access to the core classes of HAL. The class `hal
 - [[hal.config.Version|Version]]
 
 ## DMR
+
+The module `hal.dmr` deals with executing operations and the DMR API.
 
 - [[hal.dmr.Dispatcher|Dispatcher]]
 - [[hal.dmr.Composite|Composite]]
@@ -48,6 +52,8 @@ The module `hal.core` provides access to the core classes of HAL. The class `hal
 
 ## Meta
 
+The module `hal.meta` provides access to the metadata of resources.
+
 - [[hal.meta.ResourceDescription|ResourceDescription]]
 - [[hal.meta.SecurityContext|SecurityContext]]
 - [[hal.meta.AddressTemplate|AddressTemplate]]
@@ -57,15 +63,23 @@ The module `hal.core` provides access to the core classes of HAL. The class `hal
 
 ## MBUI
 
+The module `hal.mbui` contains classes to build the user interface based on the metadata model.
+ 
 TBD
 
 ## MVP
+
+The module `hal.mvp` provides access to the model view presenter framework which is used in HAL.
 
 TBD
 
 # Examples
 
+The following sections contains some basic examples how to use the JavaScript API.
+
 ## CRUD Operations
+
+This example shows the CRUD operations in action. First a IO worker is created using an add-resource dialog, then the newly created resource is read. Finally the IO worker is modified and removed again. 
 
 ```js
 var core = hal.core.Core.getInstance();
@@ -95,6 +109,8 @@ core.crud.addDialog("Worker", address, attributes, function(name, address) {
 
 ## Read Child Resources
 
+This example uses the crud operations to read the children of a resource. In this case the subsystems of the selected profile are read. 
+
 ```js
 var core = hal.core.Core.getInstance();
 
@@ -106,6 +122,8 @@ core.crud.readChildren("{selected.profile}", "subsystem", function(children) {
 ```
 
 ## Execute DMR operations
+
+This example shows how to execute arbitrary operations. 
 
 ```js
 var core = hal.core.Core.getInstance();

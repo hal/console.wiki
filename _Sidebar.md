@@ -9,6 +9,7 @@
   - [[OperationMode]]
   - [[Role]]
   - [[Roles]]
+  - [[User]]
   - [[Version]]
 - hal.core
   - [[Core]]
