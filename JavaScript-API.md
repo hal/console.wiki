@@ -18,42 +18,42 @@ The JavaScript API is divided into several modules which define a common namespa
 
 ## Core
 
-The core module provides access to the core classes of HAL. The class `hal.core.Core` acts as an entrypoint which provides methods to get all relevant classes of the JavaScript API:
+The module `hal.core` provides access to the core classes of HAL. The class `hal.core.Core` acts as an entrypoint to all relevant classes of the JavaScript API:
 
 - [[hal.core.Core|Core]]
-- `[hal.core.CrudOperations|CrudOperations]`
+- [[hal.core.CrudOperations|CrudOperations]]
 
 ## Config
 
-- `hal.config.AccessControlProvider`
-- `hal.config.Environment`
-- `hal.config.InstanceInfo`
-- `hal.config.OperationMode`
-- `hal.config.Role`
-- `hal.config.Roles`
-- `hal.config.User`
-- `hal.config.Version`
+- [[hal.config.AccessControlProvider|AccessControlProvider]]
+- [[hal.config.Environment|Environment]]
+- [[hal.config.InstanceInfo|InstanceInfo]]
+- [[hal.config.OperationMode|OperationMode]]
+- [[hal.config.Role|Role]]
+- [[hal.config.Roles|Roles]]
+- [[hal.config.User|User]]
+- [[hal.config.Version|Version]]
 
 ## DMR
 
-- `hal.dmr.Dispatcher`
-- `hal.dmr.Composite`
-- `hal.dmr.CompositeResult`
-- `hal.dmr.ModelNode`
-- `hal.dmr.NamedNode`
-- `hal.dmr.Operation`
-- `hal.dmr.OperationBuilder`
-- `hal.dmr.Property`
-- `hal.dmr.ResourceAddress`
+- [[hal.dmr.Dispatcher|Dispatcher]]
+- [[hal.dmr.Composite|Composite]]
+- [[hal.dmr.CompositeResult|CompositeResult]]
+- [[hal.dmr.ModelNode|ModelNode]]
+- [[hal.dmr.NamedNode|NamedNode]]
+- [[hal.dmr.Operation|Operation]]
+- [[hal.dmr.OperationBuilder|OperationBuilder]]
+- [[hal.dmr.Property|Property]]
+- [[hal.dmr.ResourceAddress|ResourceAddress]]
 
 ## Meta
 
-- `hal.meta.ResourceDescription`
-- `hal.meta.SecurityContext`
-- `hal.meta.AddressTemplate`
-- `hal.meta.Metadata`
-- `hal.meta.MetadataRegistry`
-- `hal.meta.StatementContext`
+- [[hal.meta.ResourceDescription|ResourceDescription]]
+- [[hal.meta.SecurityContext|SecurityContext]]
+- [[hal.meta.AddressTemplate|AddressTemplate]]
+- [[hal.meta.Metadata|Metadata]]
+- [[hal.meta.MetadataRegistry|MetadataRegistry]]
+- [[hal.meta.StatementContext|StatementContext]]
 
 ## MBUI
 

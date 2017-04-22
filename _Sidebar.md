@@ -2,7 +2,7 @@
 
 [[JavaScript API|JavaScript-API]]
   
-- config
+- hal.config
   - [[AccessControlProvider]]
   - [[Environment]]
   - [[InstanceInfo]]
@@ -10,10 +10,10 @@
   - [[Role]]
   - [[Roles]]
   - [[Version]]
-- core
+- hal.core
   - [[Core]]
   - [[CrudOperations]]
-- dmr
+- hal.dmr
   - [[Composite]]
   - [[CompositeResult]]
   - [[Dispatcher]]
@@ -23,12 +23,12 @@
   - [[OperationBuilder]]
   - [[Property]]
   - [[ResourceAddress]]
-- mbui
-- meta
+- hal.mbui
+- hal.meta
   - [[AddressTemplate]]
   - [[Metadata]]
   - [[MetadataRegistry]]
   - [[ResourceDescription]]
   - [[SecurityContext]]
   - [[StatementContext]]
-- mvp
+- hal.mvp
