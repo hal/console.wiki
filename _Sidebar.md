@@ -1,15 +1,15 @@
-[[Home|Home.md]]
+[[Home]]
 
-[[JavaScript API|JavaScript-API.md]]
+[[JavaScript API|JavaScript-API]]
   
 - config
-  - [[AccessControlProvider|AccessControlProvider.md]]
-  - [[Environment|Environment.md]]
-  - [[InstanceInfo|InstanceInfo.md]]
-  - [[OperationMode|OperationMode.md]]
-  - [[Role|Role.md]]
-  - [[Roles|Roles.md]]
-  - [[Version|Version.md]]
+  - [[AccessControlProvider]]
+  - [[Environment]]
+  - [[InstanceInfo]]
+  - [[OperationMode]]
+  - [[Role]]
+  - [[Roles]]
+  - [[Version]]
 - core
   - [[Core|js/core/Core.md]]
   - [[CrudOperations|js/core/CrudOperations.md]]
