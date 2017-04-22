@@ -3,13 +3,13 @@
 [[JavaScript API|JavaScript-API.md]]
   
 - config
-  - [[AccessControlProvider|js/config/AccessControlProvider.md]]
-  - [[Environment|js/config/Environment.md]]
-  - [[InstanceInfo|js/config/InstanceInfo.md]]
-  - [[OperationMode|js/config/OperationMode.md]]
-  - [[Role|js/config/Role.md]]
-  - [[Roles|js/config/Roles.md]]
-  - [[Version|js/config/Version.md]]
+  - [[AccessControlProvider|AccessControlProvider.md]]
+  - [[Environment|Environment.md]]
+  - [[InstanceInfo|InstanceInfo.md]]
+  - [[OperationMode|OperationMode.md]]
+  - [[Role|Role.md]]
+  - [[Roles|Roles.md]]
+  - [[Version|Version.md]]
 - core
   - [[Core|js/core/Core.md]]
   - [[CrudOperations|js/core/CrudOperations.md]]
