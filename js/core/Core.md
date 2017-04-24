@@ -14,4 +14,4 @@ The main entry point to the JavaScript API with properties to access all relevan
 
 # Methods
 
-- `operation()`: [[OperationBuilder]] - returns a new operation builder
+- `operation(String address, String operation)`: [[OperationBuilder]] - returns a new operation builder

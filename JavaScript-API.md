@@ -8,7 +8,7 @@ There's no final decision yet how contributions to the console should look like.
 - Finder: Add new or replace existing items in a specific finder column.
 - Footer: Add menu items to the footer.
 
-Each kind of extension needs to provide different data like a name or a preview and actions in case of a finder item. For each extension point there will be an SPI which defines the concrete contract. The extension would then use the JavaScript API to interact with HAL and the management endpoint. 
+Each kind of extension needs to provide different data like a name or a preview and actions in case of a finder item. For each extension point there will be a SPI which defines the concrete contract. The extension would then use the JavaScript API to interact with HAL and the management endpoint. 
 
 # Modules
 
@@ -124,7 +124,7 @@ This example shows how to execute arbitrary operations.
 
 ```js
 var core = hal.core.Core.getInstance();
-var op = core.operation("read-resource", "/")
+var op = core.operation("/", "read-resource")
     .param("attributes-only", true)
     .param("include-runtime", true)
     .build();

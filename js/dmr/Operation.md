@@ -2,7 +2,7 @@ Represents a DMR operation. You must use an instance of [[OperationBuilder]] to 
  
 ```
 var core = hal.core.Core.getInstance();
-var op = core.operation("read-resource", "/")
+var op = core.operation("/", read-resource")
     .param("attributes-only", true)
     .param("include-runtime", true)
     .build();
