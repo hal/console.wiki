@@ -1,3 +1,5 @@
-# HAL.next
+Welcome to the HAL.next wiki. 
 
-Welcome to the wiki!
+# Content
+
+- [[JavaScript API|JavaScript-API]]
