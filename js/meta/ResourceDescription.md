@@ -5,4 +5,4 @@ Wrapper around a resource description.
 - `attributes`: [[Property]]\[\]
 - `description`: String
 - `operations`: [[Property]]\[\]
-- `requestProperties`: [[Property]]\[\] - the request properties for the `add` operation
+- `requestProperties`: [[Property]]\[\] - the request properties of the `add` operation

@@ -51,6 +51,6 @@ For standalone mode the variables will resolve to an empty string. The values of
 
 # Methods
 
-- `append(String|AddressTemplate)`
+- `append(String|AddressTemplate template)`
 - `resolve(StatementContext context, String... wildcards)`: [[ResourceAddress]] - resolves this address template against the specified statement context using an optional list of values for wildcards in the template. The wildcards are replaced from left to right.
 - `toString()`: String
