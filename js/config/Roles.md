@@ -8,4 +8,4 @@ Contains the list of standard roles plus the custom defined scoped roles.
 
 # Methods
 
-- `get(string id)`: [[Role]] - returns the specified role or `null` if no such role exist
+- `get(String id)`: [[Role]] - returns the specified role or `null` if no such role exist

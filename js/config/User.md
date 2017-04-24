@@ -3,7 +3,7 @@ Represents the current user.
 # Properties
 
 - `administrator`: boolean
-- `name`: string
+- `name`: String
 - `roles`: [[Role]]\[\]
 - `superuser`: boolean
 

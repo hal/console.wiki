@@ -1,4 +1,4 @@
-Class representing a standard or scoped role.
+Represents a standard or scoped role.
 
 # Nested Types
 
@@ -19,9 +19,9 @@ Enum about the role type. Can be either `STANDARD`, `HOST` or `SERVER_GROUP`
 # Properties
 
 - `baseRole`: [[Role]]
-- `id`: string
-- `name`: string
-- `scope`: string[]
+- `id`: String
+- `name`: String
+- `scope`: String[]
 - `scoped`: boolean
 - `standard`: boolean 
 - `type`: hal.config.Role.Type

@@ -83,7 +83,6 @@ This example shows the CRUD operations in action. First a IO worker is created u
 
 ```js
 var core = hal.core.Core.getInstance();
-var statementContext = core.statementContext;
 var address = "{selected.profile}/subsystem=io/worker=*";
 var template = hal.meta.AddressTemplate.of(address);
 var attributes = ["io-threads", "stack-size", "task-keepalive", "task-max-threads"];
@@ -91,7 +90,7 @@ var attributes = ["io-threads", "stack-size", "task-keepalive", "task-max-thread
 core.crud.addDialog("Worker", address, attributes, function(name, address) {
    
     console.log("Worker '" + name + "' successfully added as '" + address.toString() + "'"); 
-    var workerAddress = template.resolve(statementContext, name);
+    var workerAddress = template.resolve(core.statementContext, name);
     core.crud.read(workerAddress, function(worker) {
         
         console.log(worker.toString());
@@ -127,7 +126,10 @@ This example shows how to execute arbitrary operations.
 
 ```js
 var core = hal.core.Core.getInstance();
-var op = core.operation("read-resource", "/").build();
+var op = core.operation("read-resource", "/")
+    .param("attributes-only", true)
+    .param("include-runtime", true)
+    .build();
 
 core.dispatcher.execute(op, function(result) {
     console.log(result.toString()); 

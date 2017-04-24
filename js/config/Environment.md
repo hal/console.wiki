@@ -1,4 +1,4 @@
-Class holding information about the console and its environment.
+Holds information about the console and its environment.
  
 # Properties
 
@@ -6,7 +6,7 @@ Class holding information about the console and its environment.
 - `instanceInfo`: [[InstanceInfo]]
 - `operationMode`: [[OperationMode]]
 - `standalone`: boolean
-- `domainController`: string
+- `domainController`: String
 - `managementVersion`: [[Version]]
 - `accessControlProvider`: [[AccessControlProvider]]
 - `singleSignOn`: boolean

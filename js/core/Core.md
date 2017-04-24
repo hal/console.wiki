@@ -8,7 +8,10 @@ The main entry point to the JavaScript API with properties to access all relevan
 - `metadataRegistry`: [[MetadataRegistry]]
 - `statementContext`: [[StatementContext]]
 
-# Methods
+# Static Methods
 
 - `getInstance()`: [[Core]] - static method to get the singleton instance
+
+# Methods
+
 - `operation()`: [[OperationBuilder]] - returns a new operation builder
