@@ -1,4 +1,4 @@
-Enum for the used access control provider. Can be either `SIMPLE` or `RBAC`.
+Enum for the access control provider.
 
 # Values
 
