@@ -1,5 +1,3 @@
-# JavaScript API
-
 The goal of the JavaScript API is to open HAL for contributions written in JavaScript. These contributions could extend existing features or bring in new functionality. Therefore central classes of HAL are exported to JavaScript (see below).
 
 # Extensions
