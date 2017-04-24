@@ -16,7 +16,7 @@ The JavaScript API is divided into several modules which define a common namespa
 
 ## Core
 
-The module `hal.core` provides access to the core classes of HAL. The class `hal.core.Core` acts as an entrypoint to all relevant classes of the JavaScript API:
+The module `hal.core` provides access to the core classes of HAL. The class `hal.core.Core` acts as an entrypoint to all relevant parts of the JavaScript API:
 
 - [[hal.core.Core|Core]]
 - [[hal.core.CrudOperations|CrudOperations]]
