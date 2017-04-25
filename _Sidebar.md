@@ -1,6 +1,7 @@
 [[Home]]
 
 [[JavaScript API|JavaScript-API]]
+
 [[Examples]]
   
 - hal.config
