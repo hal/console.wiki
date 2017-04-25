@@ -1,6 +1,7 @@
 [[Home]]
 
 [[JavaScript API|JavaScript-API]]
+[[Examples]]
   
 - hal.config
   - [[AccessControlProvider]]
@@ -24,7 +25,9 @@
   - [[OperationBuilder]]
   - [[Property]]
   - [[ResourceAddress]]
-- hal.mbui
+- hal.ui
+  - [[Form]]
+  - [[FormBuilder]]
 - hal.meta
   - [[AddressTemplate]]
   - [[Metadata]]

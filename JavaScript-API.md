@@ -1,4 +1,4 @@
-The goal of the JavaScript API is to open HAL for contributions written in JavaScript. These contributions could extend existing features or bring in new functionality. Therefore central classes of HAL are exported to JavaScript (see below).
+The goal of the JavaScript API is to open HAL for contributions written in JavaScript. These contributions could extend existing features or bring in new functionality. See [[Examples]] to see the JavaScript API in action.
 
 # Extensions
 
@@ -59,77 +59,15 @@ The module `hal.meta` provides access to the metadata of resources.
 - [[hal.meta.MetadataRegistry|MetadataRegistry]]
 - [[hal.meta.StatementContext|StatementContext]]
 
-## MBUI
+## UI
 
-The module `hal.mbui` contains classes to build the user interface based on the metadata model.
- 
-TBD
+The module `hal.ui` contains classes to build the user interface.
+
+- [[hal.ui.Form|Form]]
+- [[hal.ui.FormBuilder|FormBuilder]]
 
 ## MVP
 
 The module `hal.mvp` provides access to the model view presenter framework which is used in HAL.
 
 TBD
-
-# Examples
-
-The following sections contains some basic examples how to use the JavaScript API.
-
-## CRUD Operations
-
-This example shows the CRUD operations in action. First a IO worker is created using an add-resource dialog, then the newly created resource is read. Finally the IO worker is modified and removed again. 
-
-```js
-var core = hal.core.Core.getInstance();
-var address = "{selected.profile}/subsystem=io/worker=*";
-var template = hal.meta.AddressTemplate.of(address);
-var attributes = ["io-threads", "stack-size", "task-keepalive", "task-max-threads"];
-
-core.crud.addDialog("Worker", address, attributes, function(name, address) {
-   
-    console.log("Worker '" + name + "' successfully added as '" + address.toString() + "'"); 
-    var workerAddress = template.resolve(core.statementContext, name);
-    core.crud.read(workerAddress, function(worker) {
-        
-        console.log(worker.toString());
-        core.crud.save("Worker", name, template, {"stack-size": 42}, function() {
-            
-            console.log("Worker '" + name + "' successfully modified"); 
-            core.crud.remove("Worker", name, workerAddress, function() {
-                
-                console.log("Worker '" + name + "' successfully removed"); 
-            });
-        });
-    });
-});
-```
-
-## Read Child Resources
-
-This example uses the crud operations to read the children of a resource. In this case the subsystems of the selected profile are read. 
-
-```js
-var core = hal.core.Core.getInstance();
-
-core.crud.readChildren("{selected.profile}", "subsystem", function(children) {
-    for (var i = 0, len = children.length; i < len; i++) {
-        console.log(children[i].name);    
-    }
-});
-```
-
-## Execute DMR operations
-
-This example shows how to execute arbitrary operations. 
-
-```js
-var core = hal.core.Core.getInstance();
-var op = core.operation("/", "read-resource")
-    .param("attributes-only", true)
-    .param("include-runtime", true)
-    .build();
-
-core.dispatcher.execute(op, function(result) {
-    console.log(result.toString()); 
-});
-```

@@ -1,4 +1,12 @@
-A builder to create new [[Operation]]s. Use the [[Core]] class to get an instance of [[OperationBuilder]]: `hal.core.Core.operation(String address, String operation)`.
+A builder to create new [[Operation]]s. Use the class [[Core]] to get an [[OperationBuilder]]: 
+
+```js
+var core = hal.core.Core.getInstance();
+var op = core.operation("/", "read-resource")
+    .param("attributes-only", true)
+    .param("include-runtime", true)
+    .build();
+```
 
 # Methods
 

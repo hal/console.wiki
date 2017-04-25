@@ -1,8 +1,8 @@
-Represents a DMR operation. You must use an instance of [[OperationBuilder]] to create a new operation: 
+Represents a DMR operation. Use the class [[Core]] to get an [[OperationBuilder]] and build new operations: 
  
-```
+```js
 var core = hal.core.Core.getInstance();
-var op = core.operation("/", read-resource")
+var op = core.operation("/", "read-resource")
     .param("attributes-only", true)
     .param("include-runtime", true)
     .build();
