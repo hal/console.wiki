@@ -70,6 +70,7 @@ var name = "Transaction Manager";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=transactions");
 var metadata = core.metadataRegistry.lookup(template);
+
 var form = core.form(metadata)
     .onSave(function(f, changedValues) {
         core.crud.saveSingleton(name, template, changedValues, refresh);
@@ -86,5 +87,40 @@ refresh();
 
 function refresh() {
     core.crud.read(template, function(config) { form.view(config); });
+}
+```
+
+### Table
+
+```js
+var name = "Path";
+var core = hal.core.Core.getInstance();
+var template = hal.meta.AddressTemplate.of("/path=*");
+var metadata = core.metadataRegistry.lookup(template);
+
+var table = core.table(metadata)
+    .add(name, template, ["name", "path", "relative-to"], function(name, address) { refresh() })
+    .remove(name, template, 
+        function() {
+            return table.selectedRow.get("name").asString();
+        }, 
+        refresh)
+    .columns(["name", "path"])
+    .build();
+
+$("#hal-root-container")
+    .empty()
+    .append("<h1>" + name + "</h1>")
+    .append("<p>" + metadata.description.description + "</p>")
+    .append(table.element);
+table.attach();
+refresh();
+
+function refresh() {
+    core.crud.readChildren("/", "path", function(properties) {
+        table.update(properties.map(function(property) {
+            return property.value;     
+        }));
+    });
 }
 ```

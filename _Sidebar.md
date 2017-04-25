@@ -29,6 +29,8 @@
 - hal.ui
   - [[Form]]
   - [[FormBuilder]]
+  - [[Table]]
+  - [[TableBuilder]]
 - hal.meta
   - [[AddressTemplate]]
   - [[Metadata]]

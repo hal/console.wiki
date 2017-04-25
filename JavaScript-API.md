@@ -65,6 +65,8 @@ The module `hal.ui` contains classes to build the user interface.
 
 - [[hal.ui.Form|Form]]
 - [[hal.ui.FormBuilder|FormBuilder]]
+- [[hal.ui.Table|Table]]
+- [[hal.ui.TableBuilder|TableBuilder]]
 
 ## MVP
 
