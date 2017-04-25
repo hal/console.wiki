@@ -70,7 +70,7 @@ var name = "Transaction Manager";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=transactions");
 var metadata = core.metadataRegistry.lookup(template);
-var form = core.form(template)
+var form = core.form(metadata)
     .onSave(function(f, changedValues) {
         core.crud.saveSingleton(name, template, changedValues, refresh);
     })
