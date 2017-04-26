@@ -135,15 +135,15 @@ var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=logging/logger=*");
 var metadata = core.metadataRegistry.lookup(template);
 
-var table = core.table(metadata)
+var table = core.namedTable(metadata)
     .add(type, template, ["level", "handlers", "use-parent-handlers"], refresh)
-    .remove(type, template, t => t.selectedRow.get("category").asString(), refresh)
+    .remove(type, template, t => t.selectedRow.name, refresh)
     .columns(["category", "level"])
     .build();
 
-var form = core.form(metadata)
+var form = core.namedForm(metadata)
     .onSave((f, changedValues) => {
-        core.crud.save(type, f.model.get("category").asString(), template, changedValues, refresh);
+        core.crud.save(type, f.model.name, template, changedValues, refresh);
     })
     .build();
 
@@ -161,7 +161,8 @@ refresh();
 
 function refresh() {
     core.crud.readChildren(template.parent, "logger", properties => {
-        table.update(properties.map(property => property.value));
+        form.clear();
+        table.update(hal.dmr.ModelNodeHelper.asNamedNodes(properties));
     });
 }
 ```

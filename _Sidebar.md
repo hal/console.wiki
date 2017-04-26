@@ -21,6 +21,7 @@
   - [[CompositeResult]]
   - [[Dispatcher]]
   - [[ModelNode]]
+  - [[ModelNodeHelper]]
   - [[NamedNode]]
   - [[Operation]]
   - [[OperationBuilder]]

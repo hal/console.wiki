@@ -48,6 +48,7 @@ The module `hal.dmr` deals with executing operations and the DMR API.
 - [[hal.dmr.Composite|Composite]]
 - [[hal.dmr.CompositeResult|CompositeResult]]
 - [[hal.dmr.ModelNode|ModelNode]]
+- [[hal.dmr.ModelNodeHelper|ModelNodeHelper]]
 - [[hal.dmr.NamedNode|NamedNode]]
 - [[hal.dmr.Operation|Operation]]
 - [[hal.dmr.OperationBuilder|OperationBuilder]]
