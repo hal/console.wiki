@@ -4,7 +4,7 @@ The following sections contains some basic examples how to use the JavaScript AP
 
 This example shows the CRUD operations in action. First a IO worker is created using an add-resource dialog, then the newly created resource is read. Finally the IO worker is modified and removed again. 
 
-```ecmascript 6
+```js
 var core = hal.core.Core.getInstance();
 var address = "{selected.profile}/subsystem=io/worker=*";
 var template = hal.meta.AddressTemplate.of(address);
@@ -33,7 +33,7 @@ core.crud.addDialog("Worker", address, attributes, (name, address) => {
 
 This example uses the crud operations to read the children of a resource. In this case the subsystems of the selected profile are read. 
 
-```ecmascript 6
+```js
 var core = hal.core.Core.getInstance();
 
 core.crud.readChildren("{selected.profile}", "subsystem", children => {
@@ -45,7 +45,7 @@ core.crud.readChildren("{selected.profile}", "subsystem", children => {
 
 This example shows how to execute arbitrary operations. 
 
-```ecmascript 6
+```js
 var core = hal.core.Core.getInstance();
 var op = core.operation("/", "read-resource")
     .param("attributes-only", true)
@@ -61,7 +61,7 @@ core.dispatcher.execute(op, result => console.log(result.toString()));
 
 Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`. Make sure to load the transactions metadata before running this example.
 
-```ecmascript 6
+```js
 var name = "Transaction Manager";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=transactions");
@@ -90,7 +90,7 @@ function refresh() {
 
 Creates a table to manage paths defined at `/path=*`. Make sure to load the path metadata before running this example.
 
-```ecmascript 6
+```js
 var name = "Path";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("/path=*");
@@ -121,7 +121,7 @@ function refresh() {
 
 Creates a master-detail view to manage log categories defined at `{selected.profile}/subsystem=logging/logger=*`. Make sure to load the logger metadata before running this example.
 
-```ecmascript 6
+```js
 var type = "Category";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=logging/logger=*");
