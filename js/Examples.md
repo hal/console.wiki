@@ -1,5 +1,13 @@
 The following sections contains some basic examples how to use the JavaScript API.
 
+1. [#crud-operations](CRUD Operations)
+1. [#read-child-resources](Read Child Resources)
+1. [#execute-dmr-operations](Execute DMR Operations)
+1. [#ui-elements](UI Elements)
+  1. [#table](Table)
+  1. [#form](Form)
+  1. [#master-detail](Master Detail)
+
 ## CRUD Operations
 
 This example shows the CRUD operations in action. First a IO worker is created using an add-resource dialog, then the newly created resource is read. Finally the IO worker is modified and removed again. 
@@ -41,7 +49,7 @@ core.crud.readChildren("{selected.profile}", "subsystem", children => {
 });
 ```
 
-## Execute DMR operations
+## Execute DMR Operations
 
 This example shows how to execute arbitrary operations. 
 
@@ -56,35 +64,6 @@ core.dispatcher.execute(op, result => console.log(result.toString()));
 ```
 
 ## UI Elements
-
-### Form
-
-Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`. Make sure to load the transactions metadata before running this example.
-
-```js
-var name = "Transaction Manager";
-var core = hal.core.Core.getInstance();
-var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=transactions");
-var metadata = core.metadataRegistry.lookup(template);
-
-var form = core.form(metadata)
-    .onSave((f, changedValues) => {
-        core.crud.saveSingleton(name, template, changedValues, refresh);
-    })
-    .build();
-
-$("#hal-root-container")
-    .empty()
-    .append("<h1>" + name + "</h1>")
-    .append("<p>" + metadata.description.description + "</p>")
-    .append(form.element);
-form.attach();
-refresh();
-
-function refresh() {
-    core.crud.read(template, config => form.view(config));
-}
-```
 
 ### Table
 
@@ -114,6 +93,35 @@ function refresh() {
     core.crud.readChildren("/", "path", properties => {
         table.update(properties.map(property => property.value));
     });
+}
+```
+
+### Form
+
+Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`. Make sure to load the transactions metadata before running this example.
+
+```js
+var name = "Transaction Manager";
+var core = hal.core.Core.getInstance();
+var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=transactions");
+var metadata = core.metadataRegistry.lookup(template);
+
+var form = core.form(metadata)
+    .onSave((f, changedValues) => {
+        core.crud.saveSingleton(name, template, changedValues, refresh);
+    })
+    .build();
+
+$("#hal-root-container")
+    .empty()
+    .append("<h1>" + name + "</h1>")
+    .append("<p>" + metadata.description.description + "</p>")
+    .append(form.element);
+form.attach();
+refresh();
+
+function refresh() {
+    core.crud.read(template, config => form.view(config));
 }
 ```
 
