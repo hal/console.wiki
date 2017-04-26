@@ -4,10 +4,9 @@ The following sections contains some basic examples how to use the JavaScript AP
 1. [Read Child Resources](#read-child-resources)
 1. [Execute DMR Operations](#execute-dmr-operations)
 1. [UI Elements](#ui-elements)
-
-  1. [Table](#table)
-  1. [Form](#form)
-  1. [Master Detail](#master-detail)
+    1. [Table](#table)
+    1. [Form](#form)
+    1. [Master Detail](#master-detail)
 
 ## CRUD Operations
 
