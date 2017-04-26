@@ -46,6 +46,7 @@ For standalone mode the variables will resolve to an empty string. The values of
 - `firstValue`: String
 - `lastKey`: String
 - `lastValue`: String
+- `parent`: [[AddressTemplate]] - the parent of this template. Returns `AddressTemplate.of("/")`, if this is already the root template.
 - `size`: int
 - `template`: String
 

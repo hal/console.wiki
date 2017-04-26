@@ -122,3 +122,50 @@ function refresh() {
     });
 }
 ```
+
+### Master Detail
+
+Creates a master-detail view to manage log categories defined at `{selected.profile}/subsystem=logging/logger=*`. Make sure to load the logger metadata before running this example.
+
+```js
+var type = "Category";
+var core = hal.core.Core.getInstance();
+var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=logging/logger=*");
+var metadata = core.metadataRegistry.lookup(template);
+
+var table = core.table(metadata)
+    .add(type, template, ["level", "handlers", "use-parent-handlers"], refresh)
+    .remove(type, template, currentCategory, refresh)
+    .columns(["category", "level"])
+    .build();
+
+var form = core.form(metadata)
+    .onSave(function(f, changedValues) {
+        core.crud.save(type, f.model.get("category").asString(), template, changedValues, refresh);
+    })
+    .build();
+
+$("#hal-root-container")
+    .empty()
+    .append("<h1>Categories</h1>")
+    .append("<p>" + metadata.description.description + "</p>")
+    .append(table.element)
+    .append(form.element);
+
+table.attach();
+form.attach();
+table.bindForm(form);
+refresh();
+
+function currentCategory(table) {
+    return table.selectedRow.get("category").asString();
+}
+
+function refresh() {
+    core.crud.readChildren(template.parent, "logger", function(logger) {
+        table.update(logger.map(function(property) {
+            return property.value;     
+        }));
+    });
+}
+```

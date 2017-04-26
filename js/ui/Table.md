@@ -23,8 +23,8 @@ table.attach();
 # Methods
 
 - `attach()` - Call this method **after** the table has been added to the DOM. It registers internal event handlers and takes care of the Bootstrap and PatternFly initialization.
-- `bindForm(Form form)` - Binds the form to the table. If a row in the table is selected the specified form is populated.  
-- `bindForms(Form form)` - Binds the forms to the table. If a row in the table is selected the specified forms are populated.  
+- `bindForm(Form form)` - Binds the form to the table. If a row in the table is selected the specified form is populated. Call this method **after** `attach()`.
+- `bindForms(Form form)` - Binds the forms to the table. If a row in the table is selected the specified forms are populated. Call this method **after** `attach()`.
 - `clear()` - removes all rows from the table
 - `enableButton(int index, boolean enable)` - enables / disables a button
 - `onSelectionChange(function(Table table) handler)` - Registers a handler if the selection changes. That is when a row is selected *or* deselected.
