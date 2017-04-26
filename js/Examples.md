@@ -127,7 +127,7 @@ function refresh() {
 
 ### Master Detail
 
-Creates a master-detail view to manage log categories defined at `{selected.profile}/subsystem=logging/logger=*`. Make sure to load the logger metadata before running this example.
+Creates a master-detail view to manage log categories defined at `/subsystem=logging/logger=*`. Make sure to load the logger metadata before running this example.
 
 ```js
 var type = "Category";
