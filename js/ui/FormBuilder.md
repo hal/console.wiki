@@ -14,6 +14,7 @@ var form = core.form("{selected.profile}/subsystem=request-controller")
 # Methods
 
 - `addOnly()` - creates a form which is only used to add new models
+- `build()` - builds and returns the form
 - `exclude(String[] attributes)` - exclude the specified attributes
 - `fromRequestProperties()` - same as `addOnly()` but include all required request properties from the `add` operation
 - `include(String[] attributes)` - include the specified attributes

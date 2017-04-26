@@ -63,7 +63,7 @@ core.dispatcher.execute(op, function(result) {
 
 ### Form
 
-Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`. Make sure the metadata is loaded before running this sample (open #transactions).  
+Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`. Make sure to load the transactions metadata before running this example.
 
 ```js
 var name = "Transaction Manager";
@@ -92,6 +92,8 @@ function refresh() {
 
 ### Table
 
+Creates a table to manage paths defined at `/path=*`. Make sure to load the path metadata before running this example.
+
 ```js
 var name = "Path";
 var core = hal.core.Core.getInstance();
@@ -100,11 +102,7 @@ var metadata = core.metadataRegistry.lookup(template);
 
 var table = core.table(metadata)
     .add(name, template, ["name", "path", "relative-to"], function(name, address) { refresh() })
-    .remove(name, template, 
-        function() {
-            return table.selectedRow.get("name").asString();
-        }, 
-        refresh)
+    .remove(name, template, function(table) { return table.selectedRow.get("name").asString(); }, refresh)
     .columns(["name", "path"])
     .build();
 

@@ -1,4 +1,4 @@
-A form bound to a [[ModelNode]] or [[NamedNode]]. The form uses well defined states and operations. It contains a list of form items which are used to view and modify the attributes of the model. The form modifies the model in memory only. It doesn't execute any DMR operations. Use the method `onSave()` in [[FormBuilder]] to persist the changes in the management model.
+A form to view and modify resources of a specific type. The form uses well defined states and operations. It contains a list of form items which are used to view and modify the attributes of the model. The form modifies the model in memory only. It does not execute DMR operations. Use the method `onSave()` in [[FormBuilder]] to persist the changes in the management model.
 
 Use the methods in [[Core]] to get a [[FormBuilder]] and build forms:
 
