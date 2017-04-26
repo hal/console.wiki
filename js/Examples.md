@@ -1,12 +1,13 @@
 The following sections contains some basic examples how to use the JavaScript API.
 
-1. [#crud-operations](CRUD Operations)
-1. [#read-child-resources](Read Child Resources)
-1. [#execute-dmr-operations](Execute DMR Operations)
-1. [#ui-elements](UI Elements)
-  1. [#table](Table)
-  1. [#form](Form)
-  1. [#master-detail](Master Detail)
+1. [CRUD Operations](#crud-operations)
+1. [Read Child Resources](#read-child-resources)
+1. [Execute DMR Operations](#execute-dmr-operations)
+1. [UI Elements](#ui-elements)
+
+  1. [Table](#table)
+  1. [Form](#form)
+  1. [Master Detail](#master-detail)
 
 ## CRUD Operations
 
