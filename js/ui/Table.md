@@ -26,6 +26,5 @@ table.attach();
 - `bindForm(Form form)` - Binds the form to the table. If a row in the table is selected the specified form is populated. Call this method **after** `attach()`.
 - `bindForms(Form form)` - Binds the forms to the table. If a row in the table is selected the specified forms are populated. Call this method **after** `attach()`.
 - `clear()` - removes all rows from the table
-- `enableButton(int index, boolean enable)` - enables / disables a button
 - `onSelectionChange(function(Table table) handler)` - Registers a handler if the selection changes. That is when a row is selected *or* deselected.
 - `update((ModelNode[]|NamedNode[]) data)` - updates the rows
