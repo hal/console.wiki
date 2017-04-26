@@ -4,23 +4,23 @@ The following sections contains some basic examples how to use the JavaScript AP
 
 This example shows the CRUD operations in action. First a IO worker is created using an add-resource dialog, then the newly created resource is read. Finally the IO worker is modified and removed again. 
 
-```js
+```ecmascript 6
 var core = hal.core.Core.getInstance();
 var address = "{selected.profile}/subsystem=io/worker=*";
 var template = hal.meta.AddressTemplate.of(address);
 var attributes = ["io-threads", "stack-size", "task-keepalive", "task-max-threads"];
 
-core.crud.addDialog("Worker", address, attributes, function(name, address) {
+core.crud.addDialog("Worker", address, attributes, (name, address) => {
    
     console.log("Worker '" + name + "' successfully added as '" + address.toString() + "'"); 
     var workerAddress = template.resolve(core.statementContext, name);
-    core.crud.read(workerAddress, function(worker) {
+    core.crud.read(workerAddress, worker => {
         
         console.log(worker.toString());
-        core.crud.save("Worker", name, template, {"stack-size": 42}, function() {
+        core.crud.save("Worker", name, template, {"stack-size": 42}, () => {
             
             console.log("Worker '" + name + "' successfully modified"); 
-            core.crud.remove("Worker", name, workerAddress, function() {
+            core.crud.remove("Worker", name, workerAddress, () => {
                 
                 console.log("Worker '" + name + "' successfully removed"); 
             });
@@ -33,13 +33,11 @@ core.crud.addDialog("Worker", address, attributes, function(name, address) {
 
 This example uses the crud operations to read the children of a resource. In this case the subsystems of the selected profile are read. 
 
-```js
+```ecmascript 6
 var core = hal.core.Core.getInstance();
 
-core.crud.readChildren("{selected.profile}", "subsystem", function(children) {
-    for (var i = 0, len = children.length; i < len; i++) {
-        console.log(children[i].name);    
-    }
+core.crud.readChildren("{selected.profile}", "subsystem", children => {
+    children.forEach(child => console.log(child.name))
 });
 ```
 
@@ -47,16 +45,14 @@ core.crud.readChildren("{selected.profile}", "subsystem", function(children) {
 
 This example shows how to execute arbitrary operations. 
 
-```js
+```ecmascript 6
 var core = hal.core.Core.getInstance();
 var op = core.operation("/", "read-resource")
     .param("attributes-only", true)
     .param("include-runtime", true)
     .build();
 
-core.dispatcher.execute(op, function(result) {
-    console.log(result.toString()); 
-});
+core.dispatcher.execute(op, result => console.log(result.toString()));
 ```
 
 ## UI Elements
@@ -65,14 +61,14 @@ core.dispatcher.execute(op, function(result) {
 
 Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`. Make sure to load the transactions metadata before running this example.
 
-```js
+```ecmascript 6
 var name = "Transaction Manager";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=transactions");
 var metadata = core.metadataRegistry.lookup(template);
 
 var form = core.form(metadata)
-    .onSave(function(f, changedValues) {
+    .onSave((f, changedValues) => {
         core.crud.saveSingleton(name, template, changedValues, refresh);
     })
     .build();
@@ -86,7 +82,7 @@ form.attach();
 refresh();
 
 function refresh() {
-    core.crud.read(template, function(config) { form.view(config); });
+    core.crud.read(template, config => form.view(config));
 }
 ```
 
@@ -94,15 +90,15 @@ function refresh() {
 
 Creates a table to manage paths defined at `/path=*`. Make sure to load the path metadata before running this example.
 
-```js
+```ecmascript 6
 var name = "Path";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("/path=*");
 var metadata = core.metadataRegistry.lookup(template);
 
 var table = core.table(metadata)
-    .add(name, template, ["name", "path", "relative-to"], function(name, address) { refresh() })
-    .remove(name, template, function(table) { return table.selectedRow.get("name").asString(); }, refresh)
+    .add(name, template, ["name", "path", "relative-to"], refresh)
+    .remove(name, template, t => t.selectedRow.get("name").asString(), refresh)
     .columns(["name", "path"])
     .build();
 
@@ -115,10 +111,8 @@ table.attach();
 refresh();
 
 function refresh() {
-    core.crud.readChildren("/", "path", function(properties) {
-        table.update(properties.map(function(property) {
-            return property.value;     
-        }));
+    core.crud.readChildren("/", "path", properties => {
+        table.update(properties.map(property => property.value));
     });
 }
 ```
@@ -127,7 +121,7 @@ function refresh() {
 
 Creates a master-detail view to manage log categories defined at `{selected.profile}/subsystem=logging/logger=*`. Make sure to load the logger metadata before running this example.
 
-```js
+```ecmascript 6
 var type = "Category";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=logging/logger=*");
@@ -140,7 +134,7 @@ var table = core.table(metadata)
     .build();
 
 var form = core.form(metadata)
-    .onSave(function(f, changedValues) {
+    .onSave((f, changedValues) => {
         core.crud.save(type, f.model.get("category").asString(), template, changedValues, refresh);
     })
     .build();
@@ -162,10 +156,8 @@ function currentCategory(table) {
 }
 
 function refresh() {
-    core.crud.readChildren(template.parent, "logger", function(logger) {
-        table.update(logger.map(function(property) {
-            return property.value;     
-        }));
+    core.crud.readChildren(template.parent, "logger", properties => {
+        table.update(properties.map(property => property.value));
     });
 }
 ```
