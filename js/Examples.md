@@ -137,7 +137,7 @@ var metadata = core.metadataRegistry.lookup(template);
 
 var table = core.table(metadata)
     .add(type, template, ["level", "handlers", "use-parent-handlers"], refresh)
-    .remove(type, template, currentCategory, refresh)
+    .remove(type, template, t => t.selectedRow.get("category").asString(), refresh)
     .columns(["category", "level"])
     .build();
 
@@ -158,10 +158,6 @@ table.attach();
 form.attach();
 table.bindForm(form);
 refresh();
-
-function currentCategory(table) {
-    return table.selectedRow.get("category").asString();
-}
 
 function refresh() {
     core.crud.readChildren(template.parent, "logger", properties => {
