@@ -14,7 +14,7 @@ Each kind of extension needs to provide different data like a name or a preview 
  
 ## Standalone Applications
 
-The JavaScript API can also be used to write small applications which interact with the management interface. A monitoring tool which shows the statistics of all data-source pool across the domain could be an example of such an application.
+The JavaScript API can also be used to write small applications which interact with the management interface. A monitoring tool which shows the statistics of all data-source pools across the domain could be an example of such an application.
 
 # Modules
 
