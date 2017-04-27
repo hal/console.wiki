@@ -3,7 +3,7 @@ Represents the result of a composite operation.
 # Properties
 
 - `empty`: boolean
-- `steps`: [[ModelNode]]|[|]
+- `steps`: [[ModelNode]]\[\] - the steps (0-based!)
 - `size`: int
 
 # Methods

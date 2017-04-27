@@ -1,4 +1,4 @@
-The dispatcher executes operations against the management endpoint.
+Executes operations against the management endpoint.
 
 # Methods
 
