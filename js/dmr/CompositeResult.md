@@ -8,4 +8,4 @@ Represents the result of a composite operation.
 
 # Methods
 
-- `step(String step)`: [[ModelNode]] - returns the specified step. Steps are 1-based and have the format "step-<index>".
+- `step(String step)`: [[ModelNode]] - returns the specified step. Steps are 1-based and have the format "step-\<index\>".
