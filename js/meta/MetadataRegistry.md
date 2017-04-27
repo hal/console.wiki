@@ -1,4 +1,4 @@
-Registry for existing resource [[metadata|Metadata]]. If you lookup metadata using `lookup()` which was not processed yet, an exception is thrown. Either use `contains()` to check if the metadata is present or use [[MetadataProcessor]].
+Registry for existing resource [[metadata|Metadata]]. If you `lookup()` metadata which was not processed yet, an exception is thrown. Either use `contains()` to check if the metadata is present or use [[MetadataProcessor]].
 
 # Methods
 

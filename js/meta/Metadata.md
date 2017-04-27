@@ -1,4 +1,4 @@
-Simple data struct for information obtained from the `read-resource-description` operation. Use [[MetadataRegistry]] to get the metadata for a resource. 
+Simple data struct for information obtained from the `read-resource-description` operation. Use [[MetadataProcessor]] or [[MetadataRegistry]] to get the metadata for a resource. 
  
 # Properties
 

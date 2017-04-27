@@ -1,4 +1,4 @@
-Represents a fully qualified DMR address ready to be put into a DMR operation. 
+Represents a fully qualified DMR address ready to be put into a DMR [[operation|Operation]]. 
 
 # Base Class
 
