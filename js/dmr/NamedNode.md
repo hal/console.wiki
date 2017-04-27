@@ -1,4 +1,4 @@
-Artificial model node with a `name` attribute.
+Artificial model node with a `name` attribute. Often used in [[tables|Table]] and [[forms|Form]].
 
 # Base Class
 

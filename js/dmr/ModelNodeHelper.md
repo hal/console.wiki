@@ -1,4 +1,4 @@
-Contains static helper methods for dealing with [[ModelNode]]s and [[NamedNode]]s. Some methods accept a `path` parameter. Use this parameter to get a deeply nested model node:
+Contains static helper methods for dealing with [[ModelNode]]s and [[NamedNode]]s. Some methods accept a `path` parameter. Use this parameter to get a deeply nested data:
  
 ```js
 var core = hal.core.Core.getInstance();
