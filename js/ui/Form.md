@@ -5,7 +5,7 @@ Use the methods in [[Core]] to get a [[FormBuilder]] and build forms:
 ```js
 var core = hal.core.Core.getInstance();
 var form = core.form("{selected.profile}/subsystem=request-controller")
-    .onSave(function(f, changedValues) {
+    .onSave((f, changedValues) => {
         // use CrudOperations to persist the changes
     })
     .build();

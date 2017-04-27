@@ -6,7 +6,7 @@ Use the methods in [[Core]] to get a [[TableBuilder]] and build forms:
 var core = hal.core.Core.getInstance();
 var table = core.table("/path=*")
     .add(name, "/path=*", ["name", "path", "relative-to"], refresh)
-    .remove(name, "/path=*", function(t) { return t.selectedRow.get("name").asString(); }, refresh)
+    .remove(name, "/path=*", t => t.selectedRow.get("name").asString(), refresh)
     .columns(["name", "path"])
     .build();
 document.getElementById("table-container").appendChild(table.element);
