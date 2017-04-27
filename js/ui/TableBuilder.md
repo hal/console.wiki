@@ -1,4 +1,4 @@
-A builder to create new [[Table]]s. You can add buttons and columns to the table. 
+A builder to create new [[tables|Table]]. Use the builder to add buttons and columns to the table. 
 
 Use the methods in [[Core]] to get a [[TableBuilder]]: 
 

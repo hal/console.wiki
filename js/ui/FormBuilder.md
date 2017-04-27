@@ -1,4 +1,4 @@
-A builder to create new [[Form]]s. By default the builder will create a form to view and modify a resource. The form will include all attributes which are not marked as runtime-only or deprecated. 
+A builder to create new [[forms|Form]]. By default the builder will create a form to view and modify a resource. The form will include all attributes which are not marked as runtime-only or deprecated. 
 
 Use the methods in [[Core]] to get a [[FormBuilder]]: 
 
@@ -13,7 +13,7 @@ var form = core.form("{selected.profile}/subsystem=request-controller")
 
 # Methods
 
-- `addOnly()` - creates a form which is only used to add new models
+- `addOnly()` - creates a form which can only be used to add new models
 - `build()` - builds and returns the form
 - `exclude(String[] attributes)` - exclude the specified attributes
 - `fromRequestProperties()` - same as `addOnly()` but include all required request properties from the `add` operation
