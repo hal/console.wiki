@@ -67,102 +67,105 @@ core.dispatcher.execute(op, result => console.log(result.toString()));
 
 ### Table
 
-Creates a table to manage paths defined at `/path=*`. Make sure to load the path metadata before running this example.
+Creates a table to manage paths defined at `/path=*`.
 
 ```js
 var name = "Path";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("/path=*");
-var metadata = core.metadataRegistry.lookup(template);
 
-var table = core.table(metadata)
-    .add(name, template, ["name", "path", "relative-to"], refresh)
-    .remove(name, template, t => t.selectedRow.get("name").asString(), refresh)
-    .columns(["name", "path"])
-    .build();
+core.metadataProcessor.lookup(template, metadata => {
+    var table = core.table(metadata)
+        .add(name, template, ["name", "path", "relative-to"], refresh)
+        .remove(name, template, t => t.selectedRow.get("name").asString(), refresh)
+        .columns(["name", "path"])
+        .build();
 
-$("#hal-root-container")
-    .empty()
-    .append("<h1>" + name + "</h1>")
-    .append("<p>" + metadata.description.description + "</p>")
-    .append(table.element);
-table.attach();
-refresh();
+    $("#hal-root-container")
+        .empty()
+        .append("<h1>" + name + "</h1>")
+        .append("<p>" + metadata.description.description + "</p>")
+        .append(table.element);
+    table.attach();
+    refresh();
 
-function refresh() {
-    core.crud.readChildren("/", "path", properties => {
-        table.update(properties.map(property => property.value));
-    });
-}
+    function refresh() {
+        core.crud.readChildren("/", "path", properties => {
+            table.update(properties.map(property => property.value));
+        });
+    }
+});
 ```
 
 ### Form
 
-Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`. Make sure to load the transactions metadata before running this example.
+Creates a form to view and edit the transaction manager defined at `/subsystem=transactions`.
 
 ```js
 var name = "Transaction Manager";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=transactions");
-var metadata = core.metadataRegistry.lookup(template);
 
-var form = core.form(metadata)
-    .onSave((f, changedValues) => {
-        core.crud.saveSingleton(name, template, changedValues, refresh);
-    })
-    .build();
-
-$("#hal-root-container")
-    .empty()
-    .append("<h1>" + name + "</h1>")
-    .append("<p>" + metadata.description.description + "</p>")
-    .append(form.element);
-form.attach();
-refresh();
-
-function refresh() {
-    core.crud.read(template, config => form.view(config));
-}
+core.metadataProcessor.lookup(template, metadata => {
+    var form = core.form(metadata)
+        .onSave((f, changedValues) => {
+            core.crud.saveSingleton(name, template, changedValues, refresh);
+        })
+        .build();
+    
+    $("#hal-root-container")
+        .empty()
+        .append("<h1>" + name + "</h1>")
+        .append("<p>" + metadata.description.description + "</p>")
+        .append(form.element);
+    form.attach();
+    refresh();
+    
+    function refresh() {
+        core.crud.read(template, config => form.view(config));
+    }
+});
 ```
 
 ### Master Detail
 
-Creates a master-detail view to manage log categories defined at `/subsystem=logging/logger=*`. Make sure to load the logger metadata before running this example.
+Creates a master-detail view to manage log categories defined at `/subsystem=logging/logger=*`.
 
 ```js
 var type = "Category";
 var core = hal.core.Core.getInstance();
 var template = hal.meta.AddressTemplate.of("{selected.profile}/subsystem=logging/logger=*");
-var metadata = core.metadataRegistry.lookup(template);
 
-var table = core.namedTable(metadata)
-    .add(type, template, ["level", "handlers", "use-parent-handlers"], refresh)
-    .remove(type, template, t => t.selectedRow.name, refresh)
-    .columns(["category", "level"])
-    .build();
-
-var form = core.namedForm(metadata)
-    .onSave((f, changedValues) => {
-        core.crud.save(type, f.model.name, template, changedValues, refresh);
-    })
-    .build();
-
-$("#hal-root-container")
-    .empty()
-    .append("<h1>Categories</h1>")
-    .append("<p>" + metadata.description.description + "</p>")
-    .append(table.element)
-    .append(form.element);
-
-table.attach();
-form.attach();
-table.bindForm(form);
-refresh();
-
-function refresh() {
-    core.crud.readChildren(template.parent, "logger", properties => {
-        form.clear();
-        table.update(hal.dmr.ModelNodeHelper.asNamedNodes(properties));
-    });
-}
+core.metadataProcessor.lookup(template, metadata => {
+    var table = core.namedTable(metadata)
+        .add(type, template, ["level", "handlers", "use-parent-handlers"], refresh)
+        .remove(type, template, t => t.selectedRow.name, refresh)
+        .columns(["category", "level"])
+        .build();
+    
+    var form = core.namedForm(metadata)
+        .onSave((f, changedValues) => {
+            core.crud.save(type, f.model.name, template, changedValues, refresh);
+        })
+        .build();
+    
+    $("#hal-root-container")
+        .empty()
+        .append("<h1>Categories</h1>")
+        .append("<p>" + metadata.description.description + "</p>")
+        .append(table.element)
+        .append(form.element);
+    
+    table.attach();
+    form.attach();
+    table.bindForm(form);
+    refresh();
+    
+    function refresh() {
+        core.crud.readChildren(template.parent, "logger", properties => {
+            form.clear();
+            table.update(hal.dmr.ModelNodeHelper.asNamedNodes(properties));
+        });
+    }
+});
 ```

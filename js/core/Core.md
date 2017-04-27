@@ -5,6 +5,7 @@ The main entry point to the JavaScript API with properties to access all relevan
 - `crud`: [[CrudOperations]]
 - `dispatcher`: [[Dispatcher]]
 - `environment`: [[Environment]]
+- `metadataProcessor`: [[MetadataProcessor]]
 - `metadataRegistry`: [[MetadataRegistry]]
 - `statementContext`: [[StatementContext]]
 
