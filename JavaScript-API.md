@@ -40,6 +40,18 @@ The module `hal.config` contains classes which hold information about the consol
 - [[hal.config.User|User]]
 - [[hal.config.Version|Version]]
 
+## Meta
+
+The module `hal.meta` provides access to the metadata of resources.
+
+- [[hal.meta.ResourceDescription|ResourceDescription]]
+- [[hal.meta.SecurityContext|SecurityContext]]
+- [[hal.meta.AddressTemplate|AddressTemplate]]
+- [[hal.meta.Metadata|Metadata]]
+- [[hal.meta.MetadataProcessor|MetadataProcessor]]
+- [[hal.meta.MetadataRegistry|MetadataRegistry]]
+- [[hal.meta.StatementContext|StatementContext]]
+
 ## DMR
 
 The module `hal.dmr` deals with executing operations and the DMR API.
@@ -54,17 +66,6 @@ The module `hal.dmr` deals with executing operations and the DMR API.
 - [[hal.dmr.OperationBuilder|OperationBuilder]]
 - [[hal.dmr.Property|Property]]
 - [[hal.dmr.ResourceAddress|ResourceAddress]]
-
-## Meta
-
-The module `hal.meta` provides access to the metadata of resources.
-
-- [[hal.meta.ResourceDescription|ResourceDescription]]
-- [[hal.meta.SecurityContext|SecurityContext]]
-- [[hal.meta.AddressTemplate|AddressTemplate]]
-- [[hal.meta.Metadata|Metadata]]
-- [[hal.meta.MetadataRegistry|MetadataRegistry]]
-- [[hal.meta.StatementContext|StatementContext]]
 
 ## UI
 

@@ -27,16 +27,17 @@
   - [[OperationBuilder]]
   - [[Property]]
   - [[ResourceAddress]]
-- hal.ui
-  - [[Form]]
-  - [[FormBuilder]]
-  - [[Table]]
-  - [[TableBuilder]]
 - hal.meta
   - [[AddressTemplate]]
   - [[Metadata]]
+  - [[MetadataProcessor]]
   - [[MetadataRegistry]]
   - [[ResourceDescription]]
   - [[SecurityContext]]
   - [[StatementContext]]
 - hal.mvp
+- hal.ui
+  - [[Form]]
+  - [[FormBuilder]]
+  - [[Table]]
+  - [[TableBuilder]]
