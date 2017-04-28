@@ -1,9 +1,10 @@
-The main entry point to the JavaScript API with properties to access all relevant parts of the API.
+The main entry point to the JavaScript API with properties and methods to access all relevant parts of the API.
 
 # Properties
 
 - `crud`: [[CrudOperations]]
 - `dispatcher`: [[Dispatcher]]
+- `endpoints`: [[Endpoints]]
 - `environment`: [[Environment]]
 - `metadataProcessor`: [[MetadataProcessor]]
 - `metadataRegistry`: [[MetadataRegistry]]

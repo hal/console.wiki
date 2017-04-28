@@ -32,6 +32,7 @@ The module `hal.core` provides access to the core classes of HAL. The class `hal
 The module `hal.config` contains classes which hold information about the console and its environment. 
 
 - [[hal.config.AccessControlProvider|AccessControlProvider]]
+- [[hal.config.Endpoints|Endpoints]]
 - [[hal.config.Environment|Environment]]
 - [[hal.config.InstanceInfo|InstanceInfo]]
 - [[hal.config.OperationMode|OperationMode]]

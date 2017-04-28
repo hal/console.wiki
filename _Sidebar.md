@@ -6,6 +6,7 @@
   
 - hal.config
   - [[AccessControlProvider]]
+  - [[Endpoints]]
   - [[Environment]]
   - [[InstanceInfo]]
   - [[OperationMode]]
