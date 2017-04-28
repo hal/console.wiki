@@ -53,12 +53,12 @@ Contains generic CRUD methods to add, read, update and remove (singleton) resour
   - `address`: ([[AddressTemplate]]|[[ResourceAddress]]|String) - the address for the `read-resource` operation
   - `callback`: function([[ModelNode]] result) - the callback which gets the result of the `read-resource` operation
   
-- `readChildren((AddressTemplate|ResourceAddress|String) address, String resource, function(Property[] children) callback)`
+- `readChildren((AddressTemplate|ResourceAddress|String) address, String childType, function(Property[] children) callback)`
 
   Executes a `read-children-resources` operation on the specified address and passes the result as [[Property]]\[\] to the callback.
   
   - `address`: ([[AddressTemplate]]|[[ResourceAddress]]|String) - the address for the `read-children-resources` operation
-  - `resource`: String - the child resource (not human readable, but the actual child resource name!)
+  - `childType`: String - the child resource type
   - `callback`: function([[Property]]\[\] children) - the callback which gets the result of the `read-children-resources` operation as [[Property]]\[\]
 
 - `save(String type, String name, (AddressTemplate|ResourceAddress|String) address, {"key": <value>} changeSet, function() callback)`
