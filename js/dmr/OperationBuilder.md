@@ -1,4 +1,4 @@
-A builder to create new [[Operation]]s. Use the class [[Core]] to get an [[OperationBuilder]]: 
+A builder to create new [[operations|Operation]]. Use the method `operation()` in [[Core]] to get an [[OperationBuilder]]: 
 
 ```js
 var core = hal.core.Core.getInstance();
