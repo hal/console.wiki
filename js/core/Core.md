@@ -17,7 +17,7 @@ The main entry point to the JavaScript API with properties and methods to access
 # Methods
 
 - `form((Metadata|AddressTemplate|String) metadata)`: [[FormBuilder]] - returns a new form builder for a [[ModelNode]]
-- `operation(String address, String operation)`: [[OperationBuilder]] - returns a new operation builder
+- `operation((AddressTemplate|ResourceAddress|String) address, String operation)`: [[OperationBuilder]] - returns a new operation builder
 - `namedForm((Metadata|AddressTemplate|String) metadata)`: [[FormBuilder]] - returns a new form builder for a [[NamedNode]]
 - `namedTable((Metadata|AddressTemplate|String) metadata)`: [[TableBuilder]] - returns a new table builder for a [[NamedNode]]
 - `table((Metadata|AddressTemplate|String) metadata)`: [[TableBuilder]] - returns a new table builder for a [[ModelNode]]
