@@ -2,6 +2,8 @@
 
 [[JavaScript API|JavaScript-API]]
 
+[[Extensions]]
+
 [[Examples]]
   
 - hal.config
@@ -17,6 +19,8 @@
 - hal.core
   - [[Core]]
   - [[CrudOperations]]
+  - [[Extension]]
+  - [[ExtensionRegistry]]
 - hal.dmr
   - [[Composite]]
   - [[CompositeResult]]

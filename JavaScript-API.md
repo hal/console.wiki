@@ -1,20 +1,4 @@
-The goal of the JavaScript API is to open HAL for JavaScript developers.
-
-# Use Case
-
-## Extensions
-
-There's no final decision yet how contributions to the console should look like. The general idea is provide specific extension points in the console: 
-
-- Header: Add menu items to the header.
-- Finder: Add new or replace existing items in a specific finder column.
-- Footer: Add menu items to the footer.
-
-Each kind of extension needs to provide different data like a name or a preview and actions in case of a finder item. For each extension point there will be a SPI which defines the concrete contract. The extension would then use the JavaScript API to interact with HAL and the management endpoint.
- 
-## Standalone Applications
-
-The JavaScript API can also be used to write small applications which interact with the management interface. A monitoring tool which shows the statistics of all data-source pools across the domain could be an example of such an application.
+The goal of the JavaScript API is to open HAL for JavaScript developers. The API can be used to write extensions which add features to the console. Another use case is to write small applications which interact with the management interface. A monitoring tool which shows the statistics of all data-source pools across the domain could be an example of such an application.
 
 # Modules
 
@@ -26,6 +10,8 @@ The module `hal.core` provides access to the core classes of HAL. The class `hal
 
 - [[hal.core.Core|Core]]
 - [[hal.core.CrudOperations|CrudOperations]]
+- [[hal.core.Extension|Extension]]
+- [[hal.core.ExtensionRegistry|ExtensionRegistry]]
 
 ## Config
 
