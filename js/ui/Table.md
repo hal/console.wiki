@@ -1,6 +1,6 @@
 A table to add, list and remove resources of a specific type. 
 
-Use the methods in [[Core]] to get a [[TableBuilder]] and build forms:
+Use the methods in [[Core]] to get a [[TableBuilder]] and build tables:
 
 ```js
 var core = hal.core.Core.getInstance();
@@ -16,8 +16,8 @@ table.attach();
 # Properties
 
 - `element`: Element - the DOM element of the table
-- `selectedRow`: [[ModelNode]]\[\]|[[NamedNode]]\[\] - the selected rows or an empty array if there's no selection
-- `selectedRows`: [[ModelNode]]|[[NamedNode]] - the selected row or `null` if there's no selection
+- `selectedRow`: [[ModelNode]]|[[NamedNode]] - the selected row or `null` if there's no selection
+- `selectedRows`: [[ModelNode]]\[\]|[[NamedNode]]\[\] - the selected rows or an empty array if there's no selection
 - `rows`: [[ModelNode]]\[\]|[[NamedNode]]\[\] - the rows of the table
 
 # Methods

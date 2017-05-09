@@ -28,7 +28,7 @@ var table = core.table("/path=*")
   
   - `type`: String - the human readable resource type used in the confirmation dialog and success message
   - `address`: ([[AddressTemplate]]|[[ResourceAddress]]|String) - the base address for the remove operation. Must end in `<resource type>=*`.
-  - `name`: function([[Table]] table) - a function which must return the name of the resource which is used to build the full qualified address. Usually something like `function(table) { return table.selectedRow.get("name").asString(); }`.
+  - `name`: function([[Table]] table) - a function which must return the name of the selected resource. The name is used to build the fully qualified address. Usually something like `table => table.selectedRow.name` (if the table uses a [[NamedNode]]).
   - `callback`: function() - the callback executed after the resource has been removed
 
 - `build()` - builds and returns the table

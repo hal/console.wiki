@@ -1,4 +1,4 @@
-Contains absolute URLs to the different management endpoints. You'll need this class if you develop an extension using a different origin. In that case use the method `useBase(String managementEndpoint)` to initialize the management endpoint. By default the endpoint is set to `http://localhost:9990`. 
+Contains absolute URLs to the different management endpoints. You'll need this class if you develop an extension which is served from a different origin. In that case use the method `useBase(String managementEndpoint)` to initialize the management endpoint. By default the endpoint is set to `http://localhost:9990`. 
 
 Finally don't forget to add *your* origin as allowed origin in the configuration:
 

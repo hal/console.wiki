@@ -68,7 +68,7 @@ Contains generic CRUD methods to add, read, update and remove (singleton) resour
   - `type`: String - the human readable resource type used in the success message
   - `name`: String - the resource name
   - `address`: ([[AddressTemplate]]|[[ResourceAddress]]|String) - the address for the operation
-  - `map`: {"key": <value>} - a key value map containing the changes to the resource
+  - `map`: {"key": \<value\>} - a key-value map containing the changes to the resource
   - `callback`: function() - the callback executed after the resource has been saved
 
 - `saveSingleton(String type, (AddressTemplate|ResourceAddress|String) address, {"key": <value>} changeSet, function() callback)`
@@ -77,7 +77,7 @@ Contains generic CRUD methods to add, read, update and remove (singleton) resour
 
   - `type`: String - the human readable resource type used in the success message
   - `address`: ([[AddressTemplate]]|[[ResourceAddress]]|String) - the address for the operation
-  - `map`: {"key": <value>} - a key value map containing the changes to the resource
+  - `map`: {"key": \<value\>} - a key-value map containing the changes to the resource
   - `callback`: function() - the callback executed after the singleton resource has been saved
 
 - `remove(String type, String name, (AddressTemplate|ResourceAddress|String) address, function() callback)`
