@@ -15,5 +15,5 @@ core.crud.readRecursive("/core-service=management", result => {
 - `asNamedNodes(Property[] properties)`: [[NamedNode]]\[\] - turns the properties into an array of [[NamedNode]]s
 - `failSafeGet(ModelNode modelNode, String path)`: [[ModelNode]] - returns the model node for path or an undefined node 
 - `failSafeBoolean(ModelNode modelNode, String path)`: [[ModelNode]] - returns `asBoolean()` for the model node and path or `false`
-- `failSafeList(ModelNode modelNode, String path)`: [[ModelNode]] - return `asList()` for the model node and path or an empty array 
-- `failSafePropertyList(ModelNode modelNode, String path)`: [[ModelNode]] - return `asProperties()` for the model node and path or an empty array
+- `failSafeList(ModelNode modelNode, String path)`: [[ModelNode]]\[\] - return `asList()` for the model node and path or an empty array 
+- `failSafePropertyList(ModelNode modelNode, String path)`: [[Property]]\[\] - return `asProperties()` for the model node and path or an empty array
