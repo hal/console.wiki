@@ -19,7 +19,7 @@
 - hal.core
   - [[Core]]
   - [[CrudOperations]]
-  - [[ExtensionPoint]]
+  - [[Extension]]
   - [[ExtensionRegistry]]
 - hal.dmr
   - [[Composite]]

@@ -10,7 +10,7 @@ The module `hal.core` provides access to the core classes of HAL. The class `hal
 
 - [[hal.core.Core|Core]]
 - [[hal.core.CrudOperations|CrudOperations]]
-- [[hal.core.ExtensionPoint|ExtensionPoint]]
+- [[hal.core.ExtensionPoint|Extension]]
 - [[hal.core.ExtensionRegistry|ExtensionRegistry]]
 
 ## Config
