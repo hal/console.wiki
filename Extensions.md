@@ -2,7 +2,7 @@ Extensions are a way to add features to the management console. They are written
  
 # Architecture
 
-JavaScript extensions consist of one script and one or more optional stylesheets. The script contains both the code to register the extensions and the actual code of the extension. Here's a code sample for an extension:
+JavaScript extensions consist of one script and one or more optional stylesheets. The script contains both the code to register the extensions and the actual code of the extension. Here's a code sample of an extension:
 
 ```js
 let core = hal.core.Core.getInstance();
@@ -40,7 +40,9 @@ Extensions must adhere to certain rules:
 - the code must be in one file
 - the stylesheets can be spread across multiple files
 - the extension must register itself using HAL.next's JavaScript API (there's no lookup / detection mechanism in the console).
- 
+
+Please make sure that your extension doesn't use the global scope. Use idioms like [IIFE](https://en.wikipedia.org/wiki/Immediately-invoked_function_expression) to define a custom scope for your extension.
+
 To get started quickly you can use the npm package hal-edk (extension development kit). Follow these steps to setup a new extension project:
 
 1. Create a new npm project
