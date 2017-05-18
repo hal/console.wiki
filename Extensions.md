@@ -67,3 +67,5 @@ Bundled extensions are part of the WildFly installation and installed as WildFly
 ## Standalone Extensions
 
 Standalone extensions are hosted by a public available endpoint. This endpoint must serve the extensions metadata. You can add and remove standalone extensions using the management console. They're stored in the browser's local storage. As such they're scoped to the browser and URL which runs the management console.
+
+See https://github.com/hal/js-extensions for sample standalone extensions.
